@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "276279048065",
+    "project_id": "my-event-5bb24",
+    "storage_bucket": "my-event-5bb24.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:276279048065:android:c06d76df6a3ac68418da80",
+        "android_client_info": {
+          "package_name": "com.example.myevent"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBRb_e4UdbyarivhvhWJI8buftWteCtI4w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
