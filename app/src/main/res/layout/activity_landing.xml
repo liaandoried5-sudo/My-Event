@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@color/ivory_white"
+    android:padding="32dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="My Event"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        android:textColor="@color/navy_blue"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Every moment starts here"
+        android:textSize="16sp"
+        android:textColor="@color/soft_gold"
+        android:layout_marginBottom="48dp" />
+
+    <Button
+        android:id="@+id/btnCreateEvent"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Create an Event"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/navy_blue"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnJoinEvent"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Join an Event"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/navy_blue"
+        android:backgroundTint="@color/soft_gold" />
+
+</LinearLayout>
