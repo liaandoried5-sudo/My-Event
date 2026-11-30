@@ -83,11 +83,15 @@ public class GuestHomeActivity extends AppCompatActivity {
 
         btnWishes.setOnClickListener(v -> {
             Intent intent = new Intent(GuestHomeActivity.this, WishesWallActivity.class);
+            intent.putExtra("ORGANIZER_UID", organizerUid);
+            intent.putExtra("GUEST_NAME", guestName);
             startActivity(intent);
         });
 
         btnPhotos.setOnClickListener(v -> {
             Intent intent = new Intent(GuestHomeActivity.this, PhotosVideosActivity.class);
+            intent.putExtra("ORGANIZER_UID", organizerUid);
+            intent.putExtra("GUEST_NAME", guestName);
             startActivity(intent);
         });
 

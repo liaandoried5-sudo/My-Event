@@ -1,0 +1,3 @@
+- [ ] Update LoginFragment to check Firebase events after sign-in
+- [ ] Update RegisterFragment to check Firebase events after registration
+- [ ] Build and verify project build success

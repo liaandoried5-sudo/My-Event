@@ -28,7 +28,7 @@
         android:id="@+id/btnCreateEvent"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        android:text="Create an Event"
+        android:text="Organizer / My Event"
         android:textSize="18sp"
         android:textStyle="bold"
         android:textColor="@color/white"

@@ -164,6 +164,8 @@ public class EventCreationActivity extends AppCompatActivity {
         android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(this);
         builder.setTitle("Event Created Successfully!");
         builder.setMessage("Your Unique Event Code is:\n\n" + code + "\n\nShare this code with your guests so they can join your event!");
+        
+        // Copy Code button copies code to clipboard
         builder.setPositiveButton("Copy Code", (dialog, which) -> {
             ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             ClipData clip = ClipData.newPlainText("Event Code", code);
@@ -171,6 +173,17 @@ public class EventCreationActivity extends AppCompatActivity {
             Toast.makeText(EventCreationActivity.this, "Event code copied to clipboard!", Toast.LENGTH_SHORT).show();
             navigateToMenu();
         });
+
+        // Share Code button opens share sheet to send code via WhatsApp, SMS, etc.
+        builder.setNeutralButton("Share Code", (dialog, which) -> {
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("text/plain");
+            shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Join My Event");
+            shareIntent.putExtra(Intent.EXTRA_TEXT, "Hey! Join my event using this unique code on My Event app: " + code);
+            startActivity(Intent.createChooser(shareIntent, "Share Event Code via"));
+        });
+
+        // Continue button proceeds to MenuActivity
         builder.setNegativeButton("Continue", (dialog, which) -> navigateToMenu());
         builder.setCancelable(false);
         builder.show();

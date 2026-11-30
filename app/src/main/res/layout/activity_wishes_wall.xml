@@ -3,21 +3,81 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp">
+    android:background="@color/ivory_white"
+    android:padding="20dp">
 
     <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Wishes Wall"
-        android:textSize="24sp"
+        android:textSize="26sp"
         android:textStyle="bold"
-        android:layout_marginBottom="32dp" />
+        android:textColor="@color/navy_blue"
+        android:gravity="center"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Input Form Card -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_card"
+        android:padding="16dp"
+        android:layout_marginBottom="16dp">
+
+        <EditText
+            android:id="@+id/etAuthorName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Your Name / Author"
+            android:inputType="textPersonName"
+            android:textSize="16sp"
+            android:padding="12dp"
+            android:layout_marginBottom="10dp" />
+
+        <EditText
+            android:id="@+id/etWishMessage"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:hint="Write your wish for the event here..."
+            android:inputType="textMultiLine"
+            android:gravity="top"
+            android:textSize="16sp"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnSendWish"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Send Wish"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/navy_blue"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- Scrollable container for wishes -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginBottom="12dp">
+
+        <LinearLayout
+            android:id="@+id/llWishesContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
 
     <Button
         android:id="@+id/btnBack"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Back" />
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Back"
+        android:textColor="@color/navy_blue"
+        android:backgroundTint="@color/soft_gold"
+        android:textStyle="bold" />
 
 </LinearLayout>

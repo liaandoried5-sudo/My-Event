@@ -80,6 +80,10 @@ public class MenuActivity extends AppCompatActivity {
 
         btnWishes.setOnClickListener(v -> {
             Intent intent = new Intent(MenuActivity.this, WishesWallActivity.class);
+            if (currentUser != null) {
+                intent.putExtra("ORGANIZER_UID", currentUser.getUid());
+                intent.putExtra("GUEST_NAME", currentUser.getEmail() != null ? currentUser.getEmail() : "Organizer");
+            }
             startActivity(intent);
         });
 
