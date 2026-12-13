@@ -3,21 +3,207 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp">
+    android:background="@color/ivory_white"
+    android:padding="20dp">
 
+    <!-- Title Header -->
     <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Budget Management"
-        android:textSize="24sp"
+        android:textSize="26sp"
         android:textStyle="bold"
-        android:layout_marginBottom="32dp" />
+        android:textColor="@color/navy_blue"
+        android:gravity="center"
+        android:layout_marginBottom="16dp" />
 
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Budget Overview Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Budget Summary"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/navy_blue"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/tvTotalBudget"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Total Budget: $0.00"
+                    android:textSize="15sp"
+                    android:textColor="@color/black"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tvTotalExpenses"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Total Expenses: $0.00"
+                    android:textSize="15sp"
+                    android:textColor="@color/black"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tvRemainingBalance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Remaining Balance: $0.00"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/navy_blue"
+                    android:layout_marginBottom="4dp" />
+
+                <!-- Over Budget Warning Banner -->
+                <TextView
+                    android:id="@+id/tvBudgetWarning"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="⚠️ Warning: You have exceeded your budget!"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#D32F2F"
+                    android:paddingTop="6dp"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <!-- Set Total Budget Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Set Total Budget"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/navy_blue"
+                    android:layout_marginBottom="8dp" />
+
+                <EditText
+                    android:id="@+id/etTotalBudget"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Enter total budget amount ($)"
+                    android:inputType="numberDecimal"
+                    android:textSize="16sp"
+                    android:padding="12dp"
+                    android:layout_marginBottom="10dp" />
+
+                <Button
+                    android:id="@+id/btnSetBudget"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Save Total Budget"
+                    android:textColor="@color/white"
+                    android:backgroundTint="@color/navy_blue"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <!-- Add Expense Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Add New Expense"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/navy_blue"
+                    android:layout_marginBottom="8dp" />
+
+                <EditText
+                    android:id="@+id/etExpenseTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Expense title / category (e.g. Catering)"
+                    android:inputType="textPersonName"
+                    android:textSize="16sp"
+                    android:padding="12dp"
+                    android:layout_marginBottom="10dp" />
+
+                <EditText
+                    android:id="@+id/etExpenseAmount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Expense amount ($)"
+                    android:inputType="numberDecimal"
+                    android:textSize="16sp"
+                    android:padding="12dp"
+                    android:layout_marginBottom="10dp" />
+
+                <Button
+                    android:id="@+id/btnAddExpense"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="+ Add Expense"
+                    android:textColor="@color/white"
+                    android:backgroundTint="@color/navy_blue"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <!-- Expenses List Section Header -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Expenses List"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/navy_blue"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Container for expenses cards -->
+            <LinearLayout
+                android:id="@+id/llExpensesContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Back Button -->
     <Button
         android:id="@+id/btnBack"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Back" />
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Back"
+        android:textColor="@color/navy_blue"
+        android:backgroundTint="@color/soft_gold"
+        android:textStyle="bold" />
 
 </LinearLayout>

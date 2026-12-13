@@ -75,6 +75,9 @@ public class MenuActivity extends AppCompatActivity {
 
         btnBudget.setOnClickListener(v -> {
             Intent intent = new Intent(MenuActivity.this, BudgetManagementActivity.class);
+            if (currentUser != null) {
+                intent.putExtra("ORGANIZER_UID", currentUser.getUid());
+            }
             startActivity(intent);
         });
 
@@ -89,6 +92,10 @@ public class MenuActivity extends AppCompatActivity {
 
         btnPhotos.setOnClickListener(v -> {
             Intent intent = new Intent(MenuActivity.this, PhotosVideosActivity.class);
+            if (currentUser != null) {
+                intent.putExtra("ORGANIZER_UID", currentUser.getUid());
+                intent.putExtra("GUEST_NAME", currentUser.getEmail() != null ? currentUser.getEmail() : "Organizer");
+            }
             startActivity(intent);
         });
 

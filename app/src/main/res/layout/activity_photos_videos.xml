@@ -3,21 +3,53 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp">
+    android:background="@color/ivory_white"
+    android:padding="20dp">
 
+    <!-- Title Header -->
     <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Photos and Videos Wall"
-        android:textSize="24sp"
+        android:text="Photos &amp; Videos Wall"
+        android:textSize="26sp"
         android:textStyle="bold"
-        android:layout_marginBottom="32dp" />
+        android:textColor="@color/navy_blue"
+        android:gravity="center"
+        android:layout_marginBottom="16dp" />
 
+    <!-- Button to select media -->
+    <Button
+        android:id="@+id/btnSelectMedia"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="+ Add Photo / Video"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/navy_blue"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Scrollable container for media cards -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginBottom="12dp">
+
+        <LinearLayout
+            android:id="@+id/llMediaContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+
+    <!-- Back Button -->
     <Button
         android:id="@+id/btnBack"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Back" />
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Back"
+        android:textColor="@color/navy_blue"
+        android:backgroundTint="@color/soft_gold"
+        android:textStyle="bold" />
 
 </LinearLayout>
