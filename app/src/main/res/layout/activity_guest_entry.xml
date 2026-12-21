@@ -1,57 +1,108 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:background="@color/ivory_white"
-    android:padding="32dp">
+    android:layout_height="match_parent">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Join an Event"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="@color/navy_blue"
-        android:layout_marginBottom="8dp" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Enter your event code and name to join"
-        android:textSize="14sp"
-        android:textColor="@color/soft_gold"
-        android:layout_marginBottom="32dp" />
-
-    <EditText
-        android:id="@+id/etEventCode"
+    <!-- Full screen background flowers image -->
+    <ImageView
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:hint="Unique Event Code"
-        android:inputType="textCapCharacters"
-        android:background="@drawable/bg_card"
-        android:paddingHorizontal="16dp"
-        android:layout_marginBottom="16dp" />
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_flowers"
+        android:contentDescription="@null" />
 
-    <EditText
-        android:id="@+id/etGuestName"
+    <!-- Content container -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:hint="Your Name"
-        android:inputType="textPersonName"
-        android:background="@drawable/bg_card"
-        android:paddingHorizontal="16dp"
-        android:layout_marginBottom="32dp" />
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="32dp">
 
-    <Button
-        android:id="@+id/btnJoinEvent"
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:text="Join Event"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:textColor="@color/white"
-        android:backgroundTint="@color/navy_blue" />
+        <!-- Two gold rings with thin lines above title -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="16dp">
 
-</LinearLayout>
+            <View
+                android:layout_width="40dp"
+                android:layout_height="1dp"
+                android:background="@color/gold" />
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginHorizontal="12dp"
+                android:src="@drawable/ic_rings"
+                android:contentDescription="@null" />
+
+            <View
+                android:layout_width="40dp"
+                android:layout_height="1dp"
+                android:background="@color/gold" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Join an Event"
+            style="@style/TextAppearance.MyEvent.Title"
+            android:textSize="28sp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Enter your event code and name to join"
+            style="@style/TextAppearance.MyEvent.Body"
+            android:textColor="@color/gold"
+            android:layout_marginBottom="32dp" />
+
+        <EditText
+            android:id="@+id/etEventCode"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:hint="Unique Event Code"
+            android:textColor="@color/dark_brown"
+            android:textColorHint="@color/gold"
+            android:inputType="textCapCharacters"
+            android:background="@drawable/bg_input_pill"
+            android:drawableStart="@drawable/ic_code"
+            android:drawablePadding="12dp"
+            android:paddingHorizontal="20dp"
+            android:layout_marginBottom="16dp" />
+
+        <EditText
+            android:id="@+id/etGuestName"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:hint="Your Name"
+            android:textColor="@color/dark_brown"
+            android:textColorHint="@color/gold"
+            android:inputType="textPersonName"
+            android:background="@drawable/bg_input_pill"
+            android:drawableStart="@drawable/ic_person"
+            android:drawablePadding="12dp"
+            android:paddingHorizontal="20dp"
+            android:layout_marginBottom="32dp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnJoinEvent"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Join Event"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:textColor="@color/dark_brown"
+            android:background="@drawable/bg_button_gold_pill"
+            app:backgroundTint="@null" />
+
+    </LinearLayout>
+
+</FrameLayout>

@@ -2,8 +2,18 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="navy_blue">#17263D</color>
-    <color name="soft_gold">#C6A96B</color>
-    <color name="ivory_white">#FAF9F6</color>
-    <color name="warm_beige">#E8DFD1</color>
+
+    <!-- Shared Theme Colors -->
+    <color name="background">#F8F0E9</color>
+    <color name="card">#FDF8F4</color>
+    <color name="border">#EADBCB</color>
+    <color name="gold">#B8906A</color>
+    <color name="light_gold">#E8CBA5</color>
+    <color name="dark_brown">#3A2A1E</color>
+
+    <!-- Backward compatibility mapping for existing code/layouts -->
+    <color name="navy_blue">#3A2A1E</color>
+    <color name="soft_gold">#B8906A</color>
+    <color name="ivory_white">#F8F0E9</color>
+    <color name="warm_beige">#E8CBA5</color>
 </resources>

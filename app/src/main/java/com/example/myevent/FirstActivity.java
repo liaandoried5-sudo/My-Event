@@ -15,7 +15,7 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
-public class LandingActivity extends AppCompatActivity {
+public class FirstActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,7 +25,8 @@ public class LandingActivity extends AppCompatActivity {
         FirebaseAuth mAuth = FirebaseAuth.getInstance();
         FirebaseUser currentUser = mAuth.getCurrentUser();
 
-        if (currentUser != null && !currentUser.isAnonymous()) {
+        if (currentUser != null && !currentUser.isAnonymous())
+        {
             // Check if the logged-in organizer already has an event in Firebase Realtime Database
             DatabaseReference eventRef = FirebaseDatabase.getInstance().getReference("events").child(currentUser.getUid());
             eventRef.addListenerForSingleValueEvent(new ValueEventListener() {
@@ -34,10 +35,10 @@ public class LandingActivity extends AppCompatActivity {
                     Intent intent;
                     if (snapshot.exists()) {
                         // If event exists, go straight to MenuActivity
-                        intent = new Intent(LandingActivity.this, MenuActivity.class);
+                        intent = new Intent(FirstActivity.this, MenuActivity.class);
                     } else {
                         // If no event yet, go to EventCreationActivity
-                        intent = new Intent(LandingActivity.this, EventCreationActivity.class);
+                        intent = new Intent(FirstActivity.this, EventCreationActivity.class);
                     }
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
@@ -47,7 +48,7 @@ public class LandingActivity extends AppCompatActivity {
                 @Override
                 public void onCancelled(@NonNull DatabaseError error) {
                     // If database read fails, show welcome screen normally
-                    setContentView(R.layout.activity_landing);
+                    setContentView(R.layout.activity_first);
                     setupWelcomeScreen();
                 }
             });
@@ -55,7 +56,7 @@ public class LandingActivity extends AppCompatActivity {
         }
 
         // If not logged in, show the welcome screen
-        setContentView(R.layout.activity_landing);
+        setContentView(R.layout.activity_first);
         setupWelcomeScreen();
     }
 
@@ -65,13 +66,13 @@ public class LandingActivity extends AppCompatActivity {
 
         // Organizer button -> opens Login / Registration screen
         btnCreateEvent.setOnClickListener(v -> {
-            Intent intent = new Intent(LandingActivity.this, MainActivity.class);
+            Intent intent = new Intent(FirstActivity.this, MainActivity.class);
             startActivity(intent);
         });
 
         // Guest button -> opens Guest Entry screen
         btnJoinEvent.setOnClickListener(v -> {
-            Intent intent = new Intent(LandingActivity.this, GuestEntryActivity.class);
+            Intent intent = new Intent(FirstActivity.this, GuestEntryActivity.class);
             startActivity(intent);
         });
     }
