@@ -133,8 +133,9 @@ public class WishesWallActivity extends AppCompatActivity {
                     TextView tvEmpty = new TextView(WishesWallActivity.this);
                     tvEmpty.setText("No wishes yet. Be the first to leave a wish!");
                     tvEmpty.setTextSize(14);
-                    tvEmpty.setTextColor(getResources().getColor(android.R.color.darker_gray));
+                    tvEmpty.setTextColor(getResources().getColor(R.color.gold));
                     tvEmpty.setPadding(8, 16, 8, 16);
+                    tvEmpty.setTextAlignment(TextView.TEXT_ALIGNMENT_CENTER);
                     llWishesContainer.addView(tvEmpty);
                 }
             }
@@ -151,38 +152,41 @@ public class WishesWallActivity extends AppCompatActivity {
         LinearLayout cardLayout = new LinearLayout(this);
         cardLayout.setOrientation(LinearLayout.VERTICAL);
         cardLayout.setBackgroundResource(R.drawable.bg_card);
-        int paddingDp = (int) (12 * getResources().getDisplayMetrics().density);
+        int paddingDp = (int) (16 * getResources().getDisplayMetrics().density);
         cardLayout.setPadding(paddingDp, paddingDp, paddingDp, paddingDp);
 
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
         );
-        int marginDp = (int) (8 * getResources().getDisplayMetrics().density);
+        int marginDp = (int) (12 * getResources().getDisplayMetrics().density);
         params.setMargins(0, 0, 0, marginDp);
         cardLayout.setLayoutParams(params);
 
-        // Author TextView
+        // Author TextView (name in serif, not bold, dark brown)
         TextView tvAuthor = new TextView(this);
         tvAuthor.setText(author != null ? author : "Anonymous");
         tvAuthor.setTextSize(16);
-        tvAuthor.setTypeface(null, android.graphics.Typeface.BOLD);
-        tvAuthor.setTextColor(getResources().getColor(R.color.navy_blue));
+        tvAuthor.setTypeface(android.graphics.Typeface.create("serif", android.graphics.Typeface.NORMAL));
+        tvAuthor.setTextColor(getResources().getColor(R.color.dark_brown));
+        tvAuthor.setTextAlignment(TextView.TEXT_ALIGNMENT_VIEW_START);
 
-        // Message TextView
+        // Message TextView (Hebrew wishes aligned correctly textAlignment="viewStart")
         TextView tvMessage = new TextView(this);
         tvMessage.setText(message != null ? message : "");
         tvMessage.setTextSize(15);
-        tvMessage.setTextColor(getResources().getColor(android.R.color.black));
-        tvMessage.setPadding(0, 4, 0, 8);
+        tvMessage.setTextColor(getResources().getColor(R.color.dark_brown));
+        tvMessage.setTextAlignment(TextView.TEXT_ALIGNMENT_VIEW_START);
+        tvMessage.setPadding(0, 6, 0, 8);
 
-        // Timestamp TextView (optional nice-to-have)
+        // Timestamp TextView
         TextView tvTime = new TextView(this);
         if (timestamp != null) {
             SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault());
             tvTime.setText(sdf.format(new Date(timestamp)));
             tvTime.setTextSize(12);
-            tvTime.setTextColor(getResources().getColor(android.R.color.darker_gray));
+            tvTime.setTextColor(getResources().getColor(R.color.gold));
+            tvTime.setTextAlignment(TextView.TEXT_ALIGNMENT_VIEW_START);
         }
 
         cardLayout.addView(tvAuthor);

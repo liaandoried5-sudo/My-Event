@@ -153,8 +153,9 @@ public class PhotosVideosActivity extends AppCompatActivity {
                     TextView tvEmpty = new TextView(PhotosVideosActivity.this);
                     tvEmpty.setText("No photos or videos shared yet. Be the first to add one!");
                     tvEmpty.setTextSize(14);
-                    tvEmpty.setTextColor(getResources().getColor(android.R.color.darker_gray));
+                    tvEmpty.setTextColor(getResources().getColor(R.color.gold));
                     tvEmpty.setPadding(8, 16, 8, 16);
+                    tvEmpty.setTextAlignment(TextView.TEXT_ALIGNMENT_CENTER);
                     llMediaContainer.addView(tvEmpty);
                 }
             }
@@ -181,12 +182,13 @@ public class PhotosVideosActivity extends AppCompatActivity {
         params.setMargins(0, 0, 0, marginDp);
         cardLayout.setLayoutParams(params);
 
-        // Uploader Name
+        // Uploader Name (serif, not bold, dark brown)
         TextView tvUploader = new TextView(this);
         tvUploader.setText(uploaderName != null ? uploaderName : "Anonymous");
         tvUploader.setTextSize(16);
-        tvUploader.setTypeface(null, android.graphics.Typeface.BOLD);
-        tvUploader.setTextColor(getResources().getColor(R.color.navy_blue));
+        tvUploader.setTypeface(android.graphics.Typeface.create("serif", android.graphics.Typeface.NORMAL));
+        tvUploader.setTextColor(getResources().getColor(R.color.dark_brown));
+        tvUploader.setTextAlignment(TextView.TEXT_ALIGNMENT_VIEW_START);
         tvUploader.setPadding(0, 0, 0, 8);
         cardLayout.addView(tvUploader);
 
@@ -230,7 +232,8 @@ public class PhotosVideosActivity extends AppCompatActivity {
             SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault());
             tvTime.setText(sdf.format(new Date(timestamp)));
             tvTime.setTextSize(12);
-            tvTime.setTextColor(getResources().getColor(android.R.color.darker_gray));
+            tvTime.setTextColor(getResources().getColor(R.color.gold));
+            tvTime.setTextAlignment(TextView.TEXT_ALIGNMENT_VIEW_START);
             tvTime.setPadding(0, 4, 0, 0);
             cardLayout.addView(tvTime);
         }

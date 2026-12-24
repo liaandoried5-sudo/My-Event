@@ -1,18 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/ivory_white"
     android:padding="20dp">
 
+    <!-- Two gold rings with thin lines above title -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="12dp">
+
+        <View
+            android:layout_width="40dp"
+            android:layout_height="1dp"
+            android:background="@color/gold" />
+
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginHorizontal="12dp"
+            android:src="@drawable/ic_rings"
+            android:contentDescription="@null" />
+
+        <View
+            android:layout_width="40dp"
+            android:layout_height="1dp"
+            android:background="@color/gold" />
+
+    </LinearLayout>
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Wishes Wall"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        android:textColor="@color/navy_blue"
+        style="@style/TextAppearance.MyEvent.Title"
         android:gravity="center"
         android:layout_marginBottom="16dp" />
 
@@ -28,32 +55,43 @@
         <EditText
             android:id="@+id/etAuthorName"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="52dp"
             android:hint="Your Name / Author"
+            android:textColor="@color/dark_brown"
+            android:textColorHint="@color/gold"
             android:inputType="textPersonName"
             android:textSize="16sp"
-            android:padding="12dp"
-            android:layout_marginBottom="10dp" />
+            android:background="@drawable/bg_input_pill"
+            android:paddingHorizontal="20dp"
+            android:layout_marginBottom="12dp" />
 
         <EditText
             android:id="@+id/etWishMessage"
             android:layout_width="match_parent"
-            android:layout_height="80dp"
+            android:layout_height="100dp"
             android:hint="Write your wish for the event here..."
+            android:textColor="@color/dark_brown"
+            android:textColorHint="@color/gold"
             android:inputType="textMultiLine"
             android:gravity="top"
             android:textSize="16sp"
-            android:padding="12dp"
-            android:layout_marginBottom="12dp" />
+            android:background="@drawable/bg_input_pill"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="14dp"
+            android:layout_marginBottom="16dp"
+            android:textAlignment="viewStart" />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnSendWish"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
+            android:layout_height="56dp"
             android:text="Send Wish"
-            android:textColor="@color/white"
-            android:backgroundTint="@color/navy_blue"
-            android:textStyle="bold" />
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:textColor="@color/dark_brown"
+            android:background="@drawable/bg_button_gold_pill"
+            app:backgroundTint="@null" />
 
     </LinearLayout>
 
@@ -62,7 +100,8 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginBottom="12dp">
+        android:layout_marginBottom="12dp"
+        android:fillViewport="true">
 
         <LinearLayout
             android:id="@+id/llWishesContainer"
@@ -71,13 +110,16 @@
             android:orientation="vertical" />
     </ScrollView>
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnBack"
         android:layout_width="match_parent"
-        android:layout_height="50dp"
+        android:layout_height="56dp"
         android:text="Back"
-        android:textColor="@color/navy_blue"
-        android:backgroundTint="@color/soft_gold"
-        android:textStyle="bold" />
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:textColor="@color/dark_brown"
+        android:background="@drawable/bg_button_outline_pill"
+        app:backgroundTint="@null" />
 
 </LinearLayout>

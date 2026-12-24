@@ -1,109 +1,243 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/menuMain"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:layout_height="match_parent">
 
-    <LinearLayout
+    <!-- Full screen background silk image -->
+    <ImageView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:padding="24dp">
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_silk"
+        android:contentDescription="@null" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="My Event"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:id="@+id/tvWelcome"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Welcome, Organizer"
-            android:textSize="18sp"
-            android:layout_marginBottom="24dp" />
+    <ScrollView
+        android:id="@+id/menuMain"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="#F0F0F0"
-            android:padding="16dp"
-            android:layout_marginBottom="24dp">
+            android:gravity="center_horizontal"
+            android:padding="16dp">
 
-            <TextView
-                android:id="@+id/tvEventName"
+            <!-- Two gold rings with thin lines above title -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Event Name: Loading..."
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="12dp">
+
+                <View
+                    android:layout_width="40dp"
+                    android:layout_height="1dp"
+                    android:background="@color/gold" />
+
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_marginHorizontal="12dp"
+                    android:src="@drawable/ic_rings"
+                    android:contentDescription="@null" />
+
+                <View
+                    android:layout_width="40dp"
+                    android:layout_height="1dp"
+                    android:background="@color/gold" />
+
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/tvEventDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Event Date: Loading..."
+                android:text="My Event"
+                style="@style/TextAppearance.MyEvent.Title"
+                android:textSize="28sp"
+                android:layout_marginBottom="2dp" />
+
+            <TextView
+                android:id="@+id/tvWelcome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Welcome, Organizer"
+                style="@style/TextAppearance.MyEvent.Body"
                 android:textSize="14sp"
+                android:textColor="@color/gold"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Event Details Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card_translucent"
+                android:padding="12dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:id="@+id/tvEventName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Event Name: Loading..."
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/dark_brown"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tvEventDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Event Date: Loading..."
+                    android:textSize="14sp"
+                    android:textColor="@color/dark_brown"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tvCountdown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Countdown: Calculating..."
+                    android:textSize="16sp"
+                    android:fontFamily="serif"
+                    android:textStyle="bold"
+                    android:textColor="@color/gold" />
+
+            </LinearLayout>
+
+            <!-- 2-Column Grid Row 1: Budget Management & Wishes Wall -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:baselineAligned="false"
+                android:layout_marginBottom="6dp">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnBudget"
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="3dp"
+                    android:text="Budget Management"
+                    android:textSize="13sp"
+                    android:fontFamily="serif"
+                    android:textColor="@color/dark_brown"
+                    android:background="@drawable/bg_card_translucent"
+                    app:backgroundTint="@null"
+                    android:drawableTop="@drawable/ic_wallet"
+                    android:drawablePadding="4dp"
+                    android:gravity="center"
+                    android:textAllCaps="false"
+                    android:padding="8dp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnWishes"
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="3dp"
+                    android:text="Wishes Wall"
+                    android:textSize="13sp"
+                    android:fontFamily="serif"
+                    android:textColor="@color/dark_brown"
+                    android:background="@drawable/bg_card_translucent"
+                    app:backgroundTint="@null"
+                    android:drawableTop="@drawable/ic_wishes"
+                    android:drawablePadding="4dp"
+                    android:gravity="center"
+                    android:textAllCaps="false"
+                    android:padding="8dp" />
+
+            </LinearLayout>
+
+            <!-- 2-Column Grid Row 2: Photos Wall & AI Consultation -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:baselineAligned="false"
+                android:layout_marginBottom="6dp">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnPhotos"
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="3dp"
+                    android:text="Photos &amp; Videos"
+                    android:textSize="13sp"
+                    android:fontFamily="serif"
+                    android:textColor="@color/dark_brown"
+                    android:background="@drawable/bg_card_translucent"
+                    app:backgroundTint="@null"
+                    android:drawableTop="@drawable/ic_photos"
+                    android:drawablePadding="4dp"
+                    android:gravity="center"
+                    android:textAllCaps="false"
+                    android:padding="8dp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnAiConsultation"
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="3dp"
+                    android:text="AI Consultation"
+                    android:textSize="13sp"
+                    android:fontFamily="serif"
+                    android:textColor="@color/dark_brown"
+                    android:background="@drawable/bg_card_translucent"
+                    app:backgroundTint="@null"
+                    android:drawableTop="@drawable/ic_ai"
+                    android:drawablePadding="4dp"
+                    android:gravity="center"
+                    android:textAllCaps="false"
+                    android:padding="8dp" />
+
+            </LinearLayout>
+
+            <!-- Row 3: Navigate to Location (Full Width) -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnNavigate"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Navigate to Location"
+                android:textSize="14sp"
+                android:fontFamily="serif"
+                android:textColor="@color/dark_brown"
+                android:background="@drawable/bg_card_translucent"
+                app:backgroundTint="@null"
+                android:drawableStart="@drawable/ic_location"
+                android:drawablePadding="12dp"
+                android:gravity="center"
+                android:textAllCaps="false"
+                android:paddingHorizontal="16dp"
                 android:layout_marginBottom="8dp" />
 
-            <TextView
-                android:id="@+id/tvCountdown"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Countdown: Calculating..."
-                android:textSize="16sp"
+            <!-- Logout Button -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Logout"
+                android:textSize="15sp"
                 android:textStyle="bold"
-                android:textColor="@android:color/holo_red_dark" />
+                android:textAllCaps="false"
+                android:textColor="#D32F2F"
+                android:background="@drawable/bg_button_outline_pill_red"
+                app:backgroundTint="@null"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp" />
 
         </LinearLayout>
+    </ScrollView>
 
-        <Button
-            android:id="@+id/btnBudget"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Budget Management"
-            android:layout_marginBottom="12dp" />
-
-        <Button
-            android:id="@+id/btnWishes"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Wishes Wall"
-            android:layout_marginBottom="12dp" />
-
-        <Button
-            android:id="@+id/btnPhotos"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Photos and Videos Wall"
-            android:layout_marginBottom="12dp" />
-
-        <Button
-            android:id="@+id/btnAiConsultation"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="AI Consultation and Vendors"
-            android:layout_marginBottom="12dp" />
-
-        <Button
-            android:id="@+id/btnNavigate"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Navigate to Location"
-            android:layout_marginBottom="24dp" />
-
-        <Button
-            android:id="@+id/btnLogout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Logout" />
-
-    </LinearLayout>
-</ScrollView>
+</FrameLayout>

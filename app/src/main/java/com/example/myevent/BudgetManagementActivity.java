@@ -5,7 +5,9 @@ import android.text.TextUtils;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -197,8 +199,9 @@ public class BudgetManagementActivity extends AppCompatActivity {
                     TextView tvEmpty = new TextView(BudgetManagementActivity.this);
                     tvEmpty.setText("No expenses added yet.");
                     tvEmpty.setTextSize(14);
-                    tvEmpty.setTextColor(getResources().getColor(android.R.color.darker_gray));
+                    tvEmpty.setTextColor(getResources().getColor(R.color.gold));
                     tvEmpty.setPadding(8, 12, 8, 12);
+                    tvEmpty.setTextAlignment(TextView.TEXT_ALIGNMENT_CENTER);
                     llExpensesContainer.addView(tvEmpty);
                 }
 
@@ -208,6 +211,12 @@ public class BudgetManagementActivity extends AppCompatActivity {
 
                 double remaining = currentTotalBudget - sumExpenses;
                 tvRemainingBalance.setText(String.format(Locale.getDefault(), "Remaining Balance: $%.2f", remaining));
+
+                // Set progress of the ring (percent = expenses * 100 / total budget, and 0 if the budget is 0)
+                int percent = (currentTotalBudget > 0) ? (int) (sumExpenses * 100 / currentTotalBudget) : 0;
+                if (percent > 100) percent = 100;
+                ((ProgressBar) findViewById(R.id.pbDonut)).setProgress(percent);
+                ((TextView) findViewById(R.id.tvBudgetPercent)).setText(percent + "%");
 
                 // Check over budget status
                 if (currentTotalBudget > 0 && sumExpenses > currentTotalBudget) {
@@ -241,15 +250,16 @@ public class BudgetManagementActivity extends AppCompatActivity {
         params.setMargins(0, 0, 0, marginDp);
         cardLayout.setLayoutParams(params);
 
-        // Header Row (Title + Delete Button)
+        // Header Row (Title on left, Amount in gold on right, Trash icon on right)
         LinearLayout headerRow = new LinearLayout(this);
         headerRow.setOrientation(LinearLayout.HORIZONTAL);
+        headerRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
 
         TextView tvTitle = new TextView(this);
         tvTitle.setText(title != null ? title : "Untitled Expense");
         tvTitle.setTextSize(16);
-        tvTitle.setTypeface(null, android.graphics.Typeface.BOLD);
-        tvTitle.setTextColor(getResources().getColor(R.color.navy_blue));
+        tvTitle.setTypeface(android.graphics.Typeface.create("serif", android.graphics.Typeface.NORMAL));
+        tvTitle.setTextColor(getResources().getColor(R.color.dark_brown));
         LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
                 0,
                 LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -257,15 +267,21 @@ public class BudgetManagementActivity extends AppCompatActivity {
         );
         tvTitle.setLayoutParams(titleParams);
 
-        Button btnDelete = new Button(this);
-        btnDelete.setText("Delete");
-        btnDelete.setTextSize(12);
-        btnDelete.setTextColor(getResources().getColor(R.color.white));
-        btnDelete.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xFFD32F2F));
-        LinearLayout.LayoutParams btnParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-                (int) (36 * getResources().getDisplayMetrics().density)
-        );
+        TextView tvAmount = new TextView(this);
+        tvAmount.setText(String.format(Locale.getDefault(), "$%.2f", amount));
+        tvAmount.setTextSize(16);
+        tvAmount.setTypeface(null, android.graphics.Typeface.BOLD);
+        tvAmount.setTextColor(getResources().getColor(R.color.gold));
+        tvAmount.setPadding(0, 0, 12, 0);
+
+        ImageButton btnDelete = new ImageButton(this);
+        btnDelete.setImageResource(R.drawable.ic_trash);
+        btnDelete.setBackgroundResource(android.R.color.transparent);
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
+            btnDelete.setImageTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.gold)));
+        }
+        int btnSize = (int) (32 * getResources().getDisplayMetrics().density);
+        LinearLayout.LayoutParams btnParams = new LinearLayout.LayoutParams(btnSize, btnSize);
         btnDelete.setLayoutParams(btnParams);
 
         btnDelete.setOnClickListener(v -> {
@@ -279,24 +295,17 @@ public class BudgetManagementActivity extends AppCompatActivity {
         });
 
         headerRow.addView(tvTitle);
+        headerRow.addView(tvAmount);
         headerRow.addView(btnDelete);
         cardLayout.addView(headerRow);
 
-        // Amount TextView
-        TextView tvAmount = new TextView(this);
-        tvAmount.setText(String.format(Locale.getDefault(), "Amount: $%.2f", amount));
-        tvAmount.setTextSize(15);
-        tvAmount.setTextColor(getResources().getColor(android.R.color.black));
-        tvAmount.setPadding(0, 4, 0, 4);
-        cardLayout.addView(tvAmount);
-
-        // Timestamp TextView
+        // Timestamp TextView (small light text)
         if (timestamp != null) {
             TextView tvTime = new TextView(this);
             SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault());
             tvTime.setText(sdf.format(new Date(timestamp)));
             tvTime.setTextSize(12);
-            tvTime.setTextColor(getResources().getColor(android.R.color.darker_gray));
+            tvTime.setTextColor(getResources().getColor(R.color.gold));
             cardLayout.addView(tvTime);
         }
 

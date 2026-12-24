@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -11,21 +12,22 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Photos &amp; Videos Wall"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        android:textColor="@color/navy_blue"
+        style="@style/TextAppearance.MyEvent.Title"
         android:gravity="center"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginBottom="20dp" />
 
     <!-- Button to select media -->
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnSelectMedia"
         android:layout_width="match_parent"
-        android:layout_height="50dp"
+        android:layout_height="56dp"
         android:text="+ Add Photo / Video"
-        android:textColor="@color/white"
-        android:backgroundTint="@color/navy_blue"
+        android:textSize="16sp"
         android:textStyle="bold"
+        android:textAllCaps="false"
+        android:textColor="@color/dark_brown"
+        android:background="@drawable/bg_button_gold_pill"
+        app:backgroundTint="@null"
         android:layout_marginBottom="16dp" />
 
     <!-- Scrollable container for media cards -->
@@ -33,7 +35,8 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginBottom="12dp">
+        android:layout_marginBottom="12dp"
+        android:fillViewport="true">
 
         <LinearLayout
             android:id="@+id/llMediaContainer"
@@ -43,13 +46,16 @@
     </ScrollView>
 
     <!-- Back Button -->
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnBack"
         android:layout_width="match_parent"
-        android:layout_height="50dp"
+        android:layout_height="56dp"
         android:text="Back"
-        android:textColor="@color/navy_blue"
-        android:backgroundTint="@color/soft_gold"
-        android:textStyle="bold" />
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:textColor="@color/dark_brown"
+        android:background="@drawable/bg_button_outline_pill"
+        app:backgroundTint="@null" />
 
 </LinearLayout>
